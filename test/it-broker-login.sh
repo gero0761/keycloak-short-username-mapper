@@ -6,8 +6,9 @@
 set -euo pipefail
 KC=${KC:-http://localhost:18080}
 C=kc-plugin-test
-kc() { podman exec $C /opt/keycloak/bin/kcadm.sh "$@" --config /tmp/kcadm.config; }
-podman exec $C /opt/keycloak/bin/kcadm.sh config credentials --config /tmp/kcadm.config --server http://localhost:18080 --realm master --user admin --password admin >/dev/null
+ENGINE=${ENGINE:-podman}
+kc() { $ENGINE exec $C /opt/keycloak/bin/kcadm.sh "$@" --config /tmp/kcadm.config; }
+$ENGINE exec $C /opt/keycloak/bin/kcadm.sh config credentials --config /tmp/kcadm.config --server http://localhost:18080 --realm master --user admin --password admin >/dev/null
 
 for r in upstream app; do kc delete realms/$r >/dev/null 2>&1 || true; kc create realms -s realm=$r -s enabled=true >/dev/null; done
 kc update realms/upstream -s sslRequired=none; kc update realms/app -s sslRequired=none
@@ -36,7 +37,7 @@ for id in $(kc get authentication/flows/$F/executions -r app --fields id,level -
   kc update authentication/flows/$F/executions -r app -b "{\"id\":\"$id\",\"requirement\":\"$rq\"}"
 done
 kc update identity-provider/instances/upstream -r app -s firstBrokerLoginFlowAlias=$F
-kc create identity-provider/instances/upstream/mappers -r app -b '{"name":"kurzname","identityProviderAlias":"upstream","identityProviderMapper":"hbbk-short-username-idp-mapper","config":{"syncMode":"IMPORT"}}' >/dev/null
+kc create identity-provider/instances/upstream/mappers -r app -b '{"name":"kurzname","identityProviderAlias":"upstream","identityProviderMapper":"short-username-idp-mapper","config":{"syncMode":"IMPORT"}}' >/dev/null
 
 # vorhandenes Konto im Realm app, das dem Schema nicht folgt (hält "mustermannma")
 kc create users -r app -s username=mustermannma -s enabled=true -s firstName=Mara -s lastName=Andersname -s email=mara@test.invalid >/dev/null
@@ -68,5 +69,5 @@ check "Max" "Mustermann" mustermannmax
 check "Jörg" "Müller-Lüdenscheidt" muellerluedenscheidtj
 # zweiter Login derselben Person: kein neues Konto, Name bleibt
 login person1 && echo "OK   erneuter Login person1 -> $(kc get users -r app -q email=person1@test.invalid --fields username --format csv --noquotes)"
-echo "Warnungen im Log:"; podman logs $C 2>&1 | grep "Kurzname-Importer" | tail -3
+echo "Warnungen im Log:"; $ENGINE logs $C 2>&1 | grep "Kurzname-Importer" | tail -3
 exit $FAILED

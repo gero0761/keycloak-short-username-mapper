@@ -1,9 +1,9 @@
-package de.hbbk.keycloak.username;
+package io.github.gero0761.keycloak.shortusername;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import de.hbbk.keycloak.username.ShortUsername.Namesake;
-import de.hbbk.keycloak.username.ShortUsername.Result;
+import io.github.gero0761.keycloak.shortusername.ShortUsername.Namesake;
+import io.github.gero0761.keycloak.shortusername.ShortUsername.Result;
 import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;

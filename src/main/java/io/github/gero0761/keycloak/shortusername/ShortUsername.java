@@ -1,4 +1,4 @@
-package de.hbbk.keycloak.username;
+package io.github.gero0761.keycloak.shortusername;
 
 import java.text.Normalizer;
 import java.util.List;

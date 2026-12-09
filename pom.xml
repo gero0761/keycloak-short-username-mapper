@@ -4,11 +4,11 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>de.hbbk.keycloak</groupId>
-  <artifactId>keycloak-extensions</artifactId>
+  <groupId>io.github.gero0761</groupId>
+  <artifactId>keycloak-short-username-mapper</artifactId>
   <version>0.1.0</version>
   <packaging>jar</packaging>
-  <name>HBBK Keycloak-Erweiterungen</name>
+  <name>Keycloak Short Username Mapper</name>
 
   <properties>
     <!-- Muss zur Keycloak-Version im Cluster passen (platform/keycloak/keycloak.yaml) -->
@@ -45,7 +45,7 @@
   </dependencies>
 
   <build>
-    <finalName>hbbk-keycloak-extensions</finalName>
+    <finalName>keycloak-short-username-mapper</finalName>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>

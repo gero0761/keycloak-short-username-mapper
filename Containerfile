@@ -9,6 +9,6 @@ COPY src ./src
 RUN mvn -q -B package
 
 FROM docker.io/library/busybox:stable
-COPY --from=build /src/target/hbbk-keycloak-extensions.jar /plugins/hbbk-keycloak-extensions.jar
+COPY --from=build /src/target/keycloak-short-username-mapper.jar /plugins/keycloak-short-username-mapper.jar
 USER 65534
 CMD ["sh", "-c", "cp /plugins/*.jar /providers/ && ls -l /providers"]

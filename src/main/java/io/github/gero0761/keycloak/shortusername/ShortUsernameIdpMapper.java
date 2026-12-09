@@ -1,4 +1,4 @@
-package de.hbbk.keycloak.username;
+package io.github.gero0761.keycloak.shortusername;
 
 import java.util.List;
 import java.util.Map;
@@ -19,7 +19,7 @@ import org.keycloak.provider.ProviderConfigProperty;
  */
 public class ShortUsernameIdpMapper extends AbstractIdentityProviderMapper {
 
-    public static final String PROVIDER_ID = "hbbk-short-username-idp-mapper";
+    public static final String PROVIDER_ID = "short-username-idp-mapper";
     private static final Logger LOG = Logger.getLogger(ShortUsernameIdpMapper.class);
 
     @Override
